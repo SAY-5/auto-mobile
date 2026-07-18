@@ -1,8 +1,8 @@
 # TalkBack/VoiceOver
 
-<kbd>🚧 Design Only</kbd>
+<kbd>⚠️ Partial</kbd>
 
-> **Current state:** This document describes the full 4-phase implementation plan. Phase 1 detection infrastructure (TalkBack state via ADB secure settings) is partially implemented. Phases 2–4 (tool adaptations, focus tracking, advanced features) are **not yet implemented**. iOS VoiceOver support is planned. See the [Status Glossary](../../status-glossary.md) for chip definitions.
+> **Current state:** The core of this design is implemented on both platforms. TalkBack detection, TalkBack-aware `tapOn` (`ACTION_CLICK` / focus navigation) and `swipeOn` (two-finger swipe / `ACTION_SCROLL`) are implemented on Android; iOS VoiceOver detection, VoiceOver-aware tap and three-finger/scroll-action swipe are implemented too, along with a simulator-only VoiceOver toggle. Still open: iOS accessibility focus control (`setAccessibilityFocus` / `getAccessibilityFocus` / `navigateFocus`), VoiceOver Rotor and Magic Tap, and physical-device VoiceOver enablement. See [voiceover-talkback-parity.md](voiceover-talkback-parity.md) for the authoritative list of remaining gaps, and the [Status Glossary](../../status-glossary.md) for chip definitions.
 
 ## Overview
 
@@ -172,10 +172,10 @@ Scroll-until-visible detects list end by checking if hierarchy changes after scr
 
 ## Implementation Strategy
 
-- **Phase 1**: Detection infrastructure - `AccessibilityDetector` class with caching, expose TalkBack state in observation results, feature flag override
-- **Phase 2**: Core tool adaptations - `tapOn` uses `ACTION_CLICK`, `swipeOn` uses two-finger swipe or scroll actions, multi-touch gesture support
-- **Phase 3**: Advanced features - accessibility focus tracking in observations, scroll-until-visible with focus management, optional explicit focus control tools
-- **Phase 4**: Documentation and polish - user-facing docs, example scripts, performance benchmarks
+- **Phase 1** (done): Detection infrastructure - `AccessibilityDetector` class with caching, expose TalkBack state in observation results, feature flag override
+- **Phase 2** (done): Core tool adaptations - `tapOn` uses `ACTION_CLICK`, `swipeOn` uses two-finger swipe or scroll actions, multi-touch gesture support
+- **Phase 3** (partial): Advanced features - accessibility focus tracking in observations (Android reported; iOS pending, see parity Gap 1), scroll-until-visible with focus management; explicit focus control tools remain unimplemented
+- **Phase 4** (done): Documentation and polish - user-facing docs, example scripts, performance benchmarks
 
 ### iOS VoiceOver
 
@@ -194,10 +194,10 @@ iOS is secondary priority; initial focus is Android TalkBack validation.
 
 ## Future Enhancement Ideas
 
-- **Explicit focus control tools**: `setAccessibilityFocus`, `getAccessibilityFocus`, `navigateFocus`
+- **Explicit focus control tools**: `setAccessibilityFocus`, `getAccessibilityFocus`, `navigateFocus` (iOS accessibility focus is not yet reported — see parity Gap 1)
 - **Announcement control**: Trigger screen reader announcements for user testing
 - **Enhanced scroll-until-visible**: Smart loop detection, bi-directional search, focus tracking
 - **Accessibility tree export**: Full node hierarchy with actions for debugging
 - **Complex gesture simulation**: TalkBack local/global context menus, rotor navigation
 - **Accessibility auditing**: Combine TalkBack support with WCAG auditing
-- **iOS VoiceOver parity**: Three-finger swipe, rotor, Magic Tap support
+- **iOS VoiceOver parity**: Rotor and Magic Tap support (three-finger swipe is implemented); see parity Gaps 4–5. Physical-device VoiceOver enablement also remains a gap.
